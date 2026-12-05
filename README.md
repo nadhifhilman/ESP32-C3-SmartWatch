@@ -17,20 +17,35 @@ Proyek smartwatch berbasis **ESP32-C3** dan layar **OLED SSD1306 (128x64)** yang
 - 2x **Push Button** (Tactile Switch)
 - Kabel jumper & breadboard
 
-## 🔌 Skema Rangkaian (Wiring)
+## 🔌 Diagram Skematik (ASCII Wiring)
 
-| Komponen | Pin Komponen | Pin ESP32-C3 | Keterangan |
-| :--- | :--- | :--- | :--- |
-| **OLED SSD1306** | VCC | `3V3` | Daya 3.3V |
-| **OLED SSD1306** | GND | `GND` | Ground |
-| **OLED SSD1306** | SDA | `GPIO 7` | Jalur Data I2C |
-| **OLED SSD1306** | SCL | `GPIO 6` | Jalur Clock I2C |
-| **Push Button 1** | Kaki 1 | `GPIO 3` | Navigasi Halaman / Kembali |
-| **Push Button 1** | Kaki 2 | `GND` | Active LOW (`INPUT_PULLUP`) |
-| **Push Button 2** | Kaki 1 | `GPIO 2` | Ganti Mode Animasi |
-| **Push Button 2** | Kaki 2 | `GND` | Active LOW (`INPUT_PULLUP`) |
-
-> **Catatan:** Jangan menekan Push Button 2 (`GPIO 2`) saat menyalakan daya atau melakukan *flashing* firmware karena `GPIO 2` merupakan *strapping pin* pada ESP32-C3.
+```text
+                   +-----------------------+
+                   |       ESP32-C3        |
+                   |     (SuperMini)       |
+                   |                       |
+   +---------------+ 3V3               GND +---------------+-------+
+   |               |                       |               |       |
+   |   +-----------+ GPIO 7 (SDA)          |               |       |
+   |   |   +-------+ GPIO 6 (SCL)          |               |       |
+   |   |   |       |                       |               |       |
+   |   |   |       |                GPIO 3 +-------[ BTN 1 ]-------+
+   |   |   |       |                       |      (Navigasi)       |
+   |   |   |       |                       |                       |
+   |   |   |       |                GPIO 2 +-------[ BTN 2 ]-------+
+   |   |   |       |                       |      (Animasi)        |
+   |   |   |       +-----------------------+                       |
+   |   |   |                                                       |
+   |   |   +-------+-------+-------+                               |
+   |   +-----------|-------|---+   |                               |
+   +-----------|---|---+   |   |   |                               |
+               |   |   |   |   |   |                               |
+             +-----------------------+                             |
+             | GND VCC SCL SDA       |                             |
+             |                       |                             |
+             |     OLED SSD1306      |                             |
+             |       (128x64)        |                             |
+             +-----------------------+                             |
 
 ## 📚 Library Arduino yang Diperlukan
 Pastikan library berikut sudah terpasang melalui **Arduino Library Manager**:
