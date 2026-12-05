@@ -46,6 +46,7 @@ Proyek smartwatch berbasis **ESP32-C3** dan layar **OLED SSD1306 (128x64)** yang
              |     OLED SSD1306      |                             |
              |       (128x64)        |                             |
              +-----------------------+                             |
+```
 
 ## 📚 Library Arduino yang Diperlukan
 Pastikan library berikut sudah terpasang melalui **Arduino Library Manager**:
